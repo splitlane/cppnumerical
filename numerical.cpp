@@ -61,20 +61,20 @@ void interactive_graph() {
             std::cout << "Welcome to interactive graphing!" << std::endl;
 
             // enter equation
-            // functions.push_back([](double x) {
-            //     return sin(x);
-            // });
+            functions.push_back([](double x) {
+                return sin(x);
+            });
             // functions.push_back([](double x) {
             //     return x*x;
             // });
-            functions.push_back([](double x) {
-                double r = 1;
-                if (x < r) {
-                    return sqrt(r*r-x*x);
-                } else {
-                    return 0.0;
-                }
-            });
+            // functions.push_back([](double x) {
+            //     double r = 1;
+            //     if (x < r) {
+            //         return sqrt(r*r-x*x);
+            //     } else {
+            //         return 0.0;
+            //     }
+            // });
             wait_enter();
 
 
@@ -187,19 +187,19 @@ void interactive_graph() {
                 }
             } else if (args.size() == 3) {
                 if (args[0] == "differentiate" || args[0] == "d") {
-                    double i = stoi(args[1]);
+                    int i = stoi(args[1]);
                     double x = stod(args[2]);
-                    out.push_back("derivative: " + std::to_string(differentiate(functions[i], x)));
+                    out.push_back("f" + std::to_string(i) + " x=" + std::to_string(x) + " derivative: " + std::to_string(differentiate(functions[i], x)));
                 }
             } else if (args.size() == 4) {
                 if (args[0] == "integrate" || args[0] == "i") {
-                    double i = stoi(args[1]);
+                    int i = stoi(args[1]);
                     double a = stod(args[2]);
                     double b = stod(args[3]);
                     if (a < b) {
                         min_x = a;
                         max_x = b;
-                        out.push_back("integral: " + std::to_string(integrate(functions[i], a, b)));
+                        out.push_back("f" + std::to_string(i) + " x=[" + std::to_string(a) + " " + std::to_string(b) + "] integral: " + std::to_string(integrate(functions[i], a, b)));
                     } else {
                         std::cout << "error: b should be greater than a" << std::endl;
                     }
